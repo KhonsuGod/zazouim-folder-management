@@ -3,6 +3,7 @@ import os, re, stat, zipfile
 from pathlib import Path
 
 INCOMPLETE_SUFFIXES = {".crdownload", ".part", ".tmp", ".download"}
+APPLICATION_SUFFIXES = {".db", ".sqlite", ".sqlite3"}
 WINDOWS_RESERVED = {"windows", "program files", "program files (x86)", "programdata", "appdata"}
 
 def resolve_directory(value: str | Path) -> Path:
@@ -32,6 +33,7 @@ def safe_folder_name(name: str) -> str | None:
     return cleaned
 
 def should_skip_file(path: Path, exclude_spreadsheets: bool = False) -> str | None:
+    if path.suffix.casefold() in APPLICATION_SUFFIXES: return "database aplikasi"
     if path.name.startswith("~$"): return "file Office sementara"
     if path.suffix.casefold() in INCOMPLETE_SUFFIXES: return "unduhan belum selesai"
     if is_reparse_or_link(path): return "tautan/reparse point"

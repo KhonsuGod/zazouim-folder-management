@@ -1,0 +1,8 @@
+rich>=13.7
+questionary>=2.0
+pyfiglet>=1.0
+PySide6-Essentials>=6.6
+watchdog>=4.0
+rapidfuzz>=3.6
+pytest>=8.0
+pyinstaller>=6.0

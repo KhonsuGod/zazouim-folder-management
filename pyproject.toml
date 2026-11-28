@@ -1,0 +1,16 @@
+[project]
+name = "zazouim"
+version = "1.0.0"
+description = "Offline-first Windows file organizer"
+requires-python = ">=3.11"
+dependencies = ["rich>=13.7", "questionary>=2.0", "pyfiglet>=1.0", "PySide6-Essentials>=6.6", "watchdog>=4.0", "rapidfuzz>=3.6"]
+
+[project.scripts]
+zazouim = "zazouim.cli.interface:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100

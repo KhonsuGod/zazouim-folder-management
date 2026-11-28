@@ -1,0 +1,21 @@
+{
+  "categories": [
+    {"name": "Daily Report", "keywords": ["daily report", "laporan harian"], "priority": 100},
+    {"name": "Invoice", "keywords": ["invoice", "faktur"], "priority": 95},
+    {"name": "Maintenance", "keywords": ["maintenance", "perawatan"], "priority": 90},
+    {"name": "Mould", "keywords": ["mould", "mold"], "priority": 90},
+    {"name": "Inventory", "keywords": ["inventory", "stok"], "priority": 85},
+    {"name": "Produksi", "keywords": ["produksi", "production"], "priority": 80},
+    {"name": "PPIC", "keywords": ["ppic", "planning"], "priority": 75},
+    {"name": "Downtime", "keywords": ["downtime"], "priority": 75},
+    {"name": "Financial Documents", "keywords": ["budget", "payment", "finance", "pajak"], "priority": 70},
+    {"name": "Personal Documents", "keywords": ["cv", "resume", "ktp", "passport"], "priority": 70}
+  ],
+  "extension_categories": {
+    "Excel": [".xlsx", ".xls", ".xlsm", ".csv"], "Word": [".doc", ".docx"], "PDF": [".pdf"],
+    "Images": [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"], "Videos": [".mp4", ".mkv", ".avi", ".mov"],
+    "Audio": [".mp3", ".wav", ".flac", ".m4a"], "Archives": [".zip", ".rar", ".7z", ".tar", ".gz"],
+    "Installers": [".exe", ".msi", ".msix"]
+  },
+  "aliases": {}, "exclusions": [], "confidence_threshold": 70, "fallback_policy": "skip"
+}

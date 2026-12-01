@@ -25,23 +25,23 @@ _GLYPHS: dict[str, tuple[str, str, str, str, str]] = {
 
 # Unicode is expressed as escapes so this source file remains safe in legacy
 # Windows code pages. The fallback is used when stdout cannot encode UTF-8.
-MOON_UNICODE = """          \u2584\u2588\u2588\u2588\u2588\u2588\u2584
-        \u2584\u2588\u2588\u2588\u2588\u2580
-       \u2588\u2588\u2588\u2588\u2580
-      \u2588\u2588\u2588\u2588
-      \u2588\u2588\u2588\u2588
-       \u2588\u2588\u2588\u2588\u2584
-        \u2580\u2588\u2588\u2588\u2588\u2584
-          \u2580\u2588\u2588\u2588\u2588\u2588\u2580"""
-MOON_ASCII = """          .-''''-.
-       .-'        `.
-     .'             )
-    /              /
-   ;              ;
-    \\             \\
-     `.             )
-       `-.       .'
-          `-----'"""
+MOON_UNICODE = """        \u2584\u2588\u2588\u2588\u2588\u2588\u2584
+      \u2584\u2588\u2588\u2588\u2588\u2580
+     \u2588\u2588\u2588\u2588\u2580
+    \u2588\u2588\u2588\u2588
+    \u2588\u2588\u2588\u2588
+     \u2588\u2588\u2588\u2588\u2584
+      \u2580\u2588\u2588\u2588\u2588\u2584
+        \u2580\u2588\u2588\u2588\u2588\u2588\u2580"""
+MOON_ASCII = """        .-'''-.
+      .'       `.
+     /   .--.    \\
+    ;   /    \\    ;
+    |  ;      ;   |
+    ;   \\    /    ;
+     \\   `--'   /
+      `.      .'
+        `-..-'"""
 
 
 def render(text: str, spacing: int = 2) -> str:
@@ -56,8 +56,9 @@ def render(text: str, spacing: int = 2) -> str:
     return "\n".join(row.rstrip() for row in rows)
 
 
-def _center(line: str, width: int) -> str:
-    return " " * max(0, (width - len(line)) // 2) + line
+def _center(line: str, width: int, shift: int = 0) -> str:
+    """Center a line with a small intentional right-side visual offset."""
+    return " " * max(0, (width - len(line)) // 2 + shift) + line
 
 
 def _moon(console: Console) -> str:
@@ -76,17 +77,20 @@ def show(console: Console, animate: bool = True) -> None:
     art = render("ZAZOUIM", spacing=spacing)
     art_width = max(len(row) for row in art.splitlines())
     width = max(art_width, terminal_width)
+    shift = 3 if terminal_width >= 60 else 1
+    console.print()
+    console.print()
     for row in art.splitlines():
-        console.print(Text(_center(row, width), style=EMERALD))
+        console.print(Text(_center(row, width, shift), style=EMERALD))
         if animate and console.is_terminal:
             time.sleep(0.10)
     rule = "=" * art_width
-    console.print(Text(_center(rule, width), style="#356b4d"))
-    console.print(Text(_center("INTELLIGENT FILE ORGANIZER", width), style=MUTED))
-    console.print(Text(_center("Version 1.0.0", width), style=MUTED))
-    console.print(Text(_center(rule, width), style="#356b4d"))
+    console.print(Text(_center(rule, width, shift), style="#356b4d"))
+    console.print(Text(_center("INTELLIGENT FILE ORGANIZER", width, shift), style=MUTED))
+    console.print(Text(_center("Version 1.0.0", width, shift), style=MUTED))
+    console.print(Text(_center(rule, width, shift), style="#356b4d"))
     for row in _moon(console).splitlines():
-        console.print(Text(_center(row, width), style=SILVER))
+        console.print(Text(_center(row, width, shift), style=SILVER))
     console.print()
     for line in ("Tools by Davi", "Support by Bryan Adams", "https://github.com/KhonsuGod"):
-        console.print(Text(_center(line, width), style=MUTED))
+        console.print(Text(_center(line, width, shift), style=MUTED))
